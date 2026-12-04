@@ -1,4 +1,5 @@
 export type ClinicCategory = "dental" | "physio";
+export type CareIntentId = "all" | "urgent" | "prevention" | "aesthetic";
 export const CLINIC_SLUGS = ["victoria", "lamalem", "florida", "physio-bouskoura"] as const;
 
 export type TreatmentIconName =
@@ -17,6 +18,7 @@ export type TreatmentIconName =
 
 export interface TreatmentItem {
   id: string;
+  intent: Exclude<CareIntentId, "all">;
   icon: TreatmentIconName;
   titleFr: string;
   titleAr: string;
@@ -24,6 +26,10 @@ export interface TreatmentItem {
   descriptionAr: string;
   tagFr: string;
   tagAr: string;
+  durationFr: string;
+  durationAr: string;
+  comfortNoteFr: string;
+  comfortNoteAr: string;
 }
 
 export interface ClinicProfile {
@@ -64,6 +70,7 @@ export interface ClinicProfile {
 const DENTAL_TREATMENTS: TreatmentItem[] = [
   {
     id: "implantologie",
+    intent: "aesthetic",
     icon: "implant",
     titleFr: "Implantologie & Prothèses",
     titleAr: "زراعة الأسنان والتركيبات الثابتة",
@@ -73,9 +80,14 @@ const DENTAL_TREATMENTS: TreatmentItem[] = [
       "غرسات طبية عالية الدقة وتيجان خزفية متوافقة حيوياً لاستعادة وظيفة وجمال الابتسامة بشكل طبيعي.",
     tagFr: "Chirurgie guidée 3D",
     tagAr: "تخطيط رقمي ثلاثي الأبعاد",
+    durationFr: "45 à 60 min (bilan 3D)",
+    durationAr: "45 إلى 60 دقيقة (تقييم ثلاثي الأبعاد)",
+    comfortNoteFr: "Anesthésie locale douce & guidage 3D",
+    comfortNoteAr: "تخدير موضعي لطيف وتخطيط ثلاثي الأبعاد",
   },
   {
     id: "orthodontie",
+    intent: "aesthetic",
     icon: "aligners",
     titleFr: "Orthodontie & Aligneurs Invisibles",
     titleAr: "تقويم الأسنان والشفاف",
@@ -85,9 +97,14 @@ const DENTAL_TREATMENTS: TreatmentItem[] = [
       "تقويم شفاف مخصص ومريح للبالغين والمراهقين لنتائج متناسقة دون التأثير على المظهر اليومي.",
     tagFr: "Sur mesure",
     tagAr: "مخصص حسب الحالة",
+    durationFr: "30 à 45 min",
+    durationAr: "30 إلى 45 دقيقة",
+    comfortNoteFr: "Empreinte optique sans pâte",
+    comfortNoteAr: "أخذ المقاسات بالمسح الرقمي دون إزعاج",
   },
   {
     id: "esthetique",
+    intent: "aesthetic",
     icon: "sparkles",
     titleFr: "Blanchiment & Esthétique du Sourire",
     titleAr: "تبييض الأسنان وتجميل الابتسامة",
@@ -97,9 +114,14 @@ const DENTAL_TREATMENTS: TreatmentItem[] = [
       "تبييض احترافي بالعيادة وقشور خزفية رقيقة تمنحك إشراقة طبيعية وآمنة على مينا الأسنان.",
     tagFr: "Soin esthétique",
     tagAr: "عناية تجميلية",
+    durationFr: "45 à 60 min",
+    durationAr: "45 إلى 60 دقيقة",
+    comfortNoteFr: "Protection gingivale & sensibilité maîtrisée",
+    comfortNoteAr: "حماية اللثة مع تقليل الحساسية",
   },
   {
     id: "conservateurs",
+    intent: "prevention",
     icon: "shield-check",
     titleFr: "Soins Conservateurs & Détartrage",
     titleAr: "علاج التسوس وإزالة الجير",
@@ -109,9 +131,14 @@ const DENTAL_TREATMENTS: TreatmentItem[] = [
       "تنظيف لطيف بالموجات فوق الصوتية وعلاج التسوس واللثة بأحدث التقنيات وبدون ألم.",
     tagFr: "Prévention",
     tagAr: "وقاية وعلاج",
+    durationFr: "30 à 45 min",
+    durationAr: "30 إلى 45 دقيقة",
+    comfortNoteFr: "Ultrasons doux & anesthésie indolore si besoin",
+    comfortNoteAr: "تنظيف لطيف بالموجات وتخدير مريح عند الحاجة",
   },
   {
     id: "pedodontie",
+    intent: "prevention",
     icon: "baby",
     titleFr: "Pédodontie (Soins Enfants)",
     titleAr: "طب أسنان الأطفال",
@@ -121,9 +148,14 @@ const DENTAL_TREATMENTS: TreatmentItem[] = [
       "رعاية مخصصة ولطيفة للأطفال مع متابعة نمو الأسنان وحمايتها من التسوس في جو مطمئن.",
     tagFr: "Approche douce",
     tagAr: "رعاية لطيفة",
+    durationFr: "30 min",
+    durationAr: "30 دقيقة",
+    comfortNoteFr: "Rythme adapté à l'enfant, zéro stress",
+    comfortNoteAr: "وتيرة هادئة ومطمئنة تناسب الطفل",
   },
   {
     id: "urgences",
+    intent: "urgent",
     icon: "siren",
     titleFr: "Urgences Dentaires",
     titleAr: "طوارئ طب الأسنان",
@@ -133,12 +165,17 @@ const DENTAL_TREATMENTS: TreatmentItem[] = [
       "استقبال سريع في نفس اليوم لحالات الألم الحاد، الكسور أو التهابات اللثة الطارئة.",
     tagFr: "Créneaux prioritaires",
     tagAr: "مواعيد مستعجلة",
+    durationFr: "20 à 40 min",
+    durationAr: "20 إلى 40 دقيقة",
+    comfortNoteFr: "Soulagement immédiat le jour même",
+    comfortNoteAr: "تخفيف فوري للألم في نفس اليوم",
   },
 ];
 
 const PHYSIO_TREATMENTS: TreatmentItem[] = [
   {
     id: "reeducation-orthopedique",
+    intent: "prevention",
     icon: "bone",
     titleFr: "Rééducation Fonctionnelle & Orthopédique",
     titleAr: "التأهيل الحركي وتقويم العظام",
@@ -148,9 +185,14 @@ const PHYSIO_TREATMENTS: TreatmentItem[] = [
       "إعادة التأهيل بعد الكسور، التواء المفاصل، آلام الظهر والرقبة وما بعد العمليات الجراحية.",
     tagFr: "Bilan personnalisé",
     tagAr: "تقييم فردي",
+    durationFr: "45 min",
+    durationAr: "45 دقيقة",
+    comfortNoteFr: "Progression respectant le seuil de douleur",
+    comfortNoteAr: "تدرج علاجي يحترم قدرة الجسم دون إرهاق",
   },
   {
     id: "kinesitherapie-sport",
+    intent: "aesthetic",
     icon: "activity",
     titleFr: "Kinésithérapie du Sport",
     titleAr: "الترويض الطبي الرياضي",
@@ -160,9 +202,14 @@ const PHYSIO_TREATMENTS: TreatmentItem[] = [
       "علاج إصابات الملاعب والأوتار والعضلات مع برنامج تدريجي للعودة الآمنة للنشاط الرياضي.",
     tagFr: "Performance & Récupération",
     tagAr: "استشفاء رياضي",
+    durationFr: "45 à 60 min",
+    durationAr: "45 إلى 60 دقيقة",
+    comfortNoteFr: "Bilan musculaire & reprise sécurisée",
+    comfortNoteAr: "تقييم عضلي وبرنامج عودة آمنة للرياضة",
   },
   {
     id: "therapie-manuelle",
+    intent: "urgent",
     icon: "hand-heart",
     titleFr: "Thérapie Manuelle & Posturologie",
     titleAr: "العلاج اليدوي وتصحيح القوام",
@@ -172,9 +219,14 @@ const PHYSIO_TREATMENTS: TreatmentItem[] = [
       "تقنيات علاج يدوي دقيقة لتخفيف التصلب العضلي وتصحيح اختلالات العمود الفقري والمفاصل.",
     tagFr: "Prise en charge manuelle",
     tagAr: "علاج يدوي",
+    durationFr: "45 min",
+    durationAr: "45 دقيقة",
+    comfortNoteFr: "Gestes précis sans manipulation brusque",
+    comfortNoteAr: "حركات علاجية دقيقة ولطيفة دون شد مفاجئ",
   },
   {
     id: "drainage-postop",
+    intent: "prevention",
     icon: "waves",
     titleFr: "Drainage Lymphatique & Post-Opératoire",
     titleAr: "التصريف اللمفاوي وما بعد الجراحة",
@@ -184,9 +236,14 @@ const PHYSIO_TREATMENTS: TreatmentItem[] = [
       "تخفيف التورم واحتباس السوائل وتحسين الدورة اللمفاوية بعد الجراحة أو الإصابات.",
     tagFr: "Soin ciblé",
     tagAr: "عناية متخصصة",
+    durationFr: "45 min",
+    durationAr: "45 دقيقة",
+    comfortNoteFr: "Toucher léger & confort circulatoire",
+    comfortNoteAr: "لمسات خفيفة ومريحة لتنشيط التصريف",
   },
   {
     id: "kinesitherapie-respiratoire",
+    intent: "urgent",
     icon: "wind",
     titleFr: "Kinésithérapie Respiratoire & Pédiatrique",
     titleAr: "الترويض التنفسي وللأطفال",
@@ -196,9 +253,14 @@ const PHYSIO_TREATMENTS: TreatmentItem[] = [
       "جلسات آمنة لتنقية الشعب الهوائية للرضع والأطفال والبالغين وتحسين القدرة التنفسية.",
     tagFr: "Nourrissons & Adultes",
     tagAr: "للأطفال والبالغين",
+    durationFr: "30 min",
+    durationAr: "30 دقيقة",
+    comfortNoteFr: "Techniques douces adaptées aux nourrissons",
+    comfortNoteAr: "تقنيات لطيفة وآمنة تناسب الرضع والأطفال",
   },
   {
     id: "physiotherapie-antalgique",
+    intent: "urgent",
     icon: "zap",
     titleFr: "Physiothérapie Antalgique & Ondes de Choc",
     titleAr: "العلاج الفيزيائي لتخفيف الألم",
@@ -208,6 +270,10 @@ const PHYSIO_TREATMENTS: TreatmentItem[] = [
       "أجهزة طبية حديثة لتهدئة الآلام الحادة والمزمنة وتحفيز شفاء الأنسجة والعضلات.",
     tagFr: "Technologie médicale",
     tagAr: "تجهيزات حديثة",
+    durationFr: "30 à 45 min",
+    durationAr: "30 إلى 45 دقيقة",
+    comfortNoteFr: "Intensité réglée selon votre ressenti",
+    comfortNoteAr: "ضبط شدة الجهاز حسب راحتكم الفردية",
   },
 ];
 

@@ -1,4 +1,4 @@
-import type { ClinicCategory } from "./clinics";
+import type { CareIntentId, ClinicCategory } from "./clinics";
 
 export type Locale = "fr" | "ar";
 export type DayOption = "today" | "tomorrow" | "week";
@@ -29,6 +29,28 @@ export interface Dictionary {
     subtitleDental: string;
     subtitlePhysio: string;
     cardCta: string;
+  };
+  triageSection: {
+    eyebrow: string;
+    titleDental: string;
+    titlePhysio: string;
+    subtitleDental: string;
+    subtitlePhysio: string;
+    intentsDental: Record<CareIntentId, string>;
+    intentsPhysio: Record<CareIntentId, string>;
+    coverageBadge: string;
+    selectCta: string;
+  };
+  reassuranceSection: {
+    title: string;
+    subtitle: string;
+    items: Array<{ title: string; description: string; badge: string }>;
+  };
+  conciergeDock: {
+    status: string;
+    prompt: string;
+    cta: string;
+    closeLabel: string;
   };
   standardsSection: {
     eyebrow: string;
@@ -103,6 +125,60 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       subtitlePhysio:
         "Sélectionnez votre besoin pour préparer votre demande de bilan ou de séance sur WhatsApp.",
       cardCta: "Demander un tarif / RDV",
+    },
+    triageSection: {
+      eyebrow: "Orientation rapide",
+      titleDental: "Quel soin correspond à votre besoin ?",
+      titlePhysio: "Quel accompagnement recherchez-vous ?",
+      subtitleDental:
+        "Filtrez selon votre priorité du moment pour trouver la consultation adaptée et connaître le déroulement.",
+      subtitlePhysio:
+        "Sélectionnez votre objectif pour identifier le protocole adapté et préparer votre séance.",
+      intentsDental: {
+        all: "Tous les soins",
+        urgent: "Urgence & Douleur",
+        prevention: "Contrôle & Prévention",
+        aesthetic: "Esthétique & Implants",
+      },
+      intentsPhysio: {
+        all: "Toutes les séances",
+        urgent: "Douleur & Soulagement",
+        prevention: "Rééducation & Suivi",
+        aesthetic: "Sport & Mobilité",
+      },
+      coverageBadge: "Feuille de soins CNOPS / AMO incluse",
+      selectCta: "Choisir ce soin",
+    },
+    reassuranceSection: {
+      title: "Votre sérénité avant, pendant et après le soin",
+      subtitle:
+        "Trois engagements concrets pour lever toute appréhension dès votre arrivée au cabinet.",
+      items: [
+        {
+          title: "Protocole doux et sans douleur",
+          description:
+            "Anesthésie progressive, gestes mesurés et pauses à votre écoute à chaque étape de la séance.",
+          badge: "Confort patient",
+        },
+        {
+          title: "Devis clair annoncé à l'avance",
+          description:
+            "Chaque plan de traitement et son tarif sont expliqués en toute transparence avant de démarrer.",
+          badge: "Zéro surprise",
+        },
+        {
+          title: "Dossiers CNOPS, AMO & Mutuelles",
+          description:
+            "Feuilles de soins, bilans et justificatifs préparés avec soin pour faciliter vos remboursements.",
+          badge: "Prise en charge",
+        },
+      ],
+    },
+    conciergeDock: {
+      status: "Accueil disponible",
+      prompt: "Une question sur un soin ou un créneau ?",
+      cta: "Écrire sur WhatsApp",
+      closeLabel: "Réduire l'assistant d'accueil",
     },
     standardsSection: {
       eyebrow: "Confiance & Qualité Clinique",
@@ -216,6 +292,60 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       subtitlePhysio:
         "اختر الخدمة المناسبة لتجهيز طلب التقييم أو الحصة مباشرة عبر واتساب.",
       cardCta: "طلب تسعيرة / موعد",
+    },
+    triageSection: {
+      eyebrow: "توجيه سريع",
+      titleDental: "ما هي أولويتكم الصحية اليوم؟",
+      titlePhysio: "ما نوع الرعاية التي تحتاجونها؟",
+      subtitleDental:
+        "صفّوا العلاجات حسب احتياجكم الحالي للتعرف على مدة الجلسة وطريقة العناية قبل الحجز.",
+      subtitlePhysio:
+        "حددوا هدفكم العلاجي لاختيار البرنامج المناسب وتجهيز موعدكم بسهولة.",
+      intentsDental: {
+        all: "جميع العلاجات",
+        urgent: "حالات مستعجلة وألم",
+        prevention: "فحص ووقاية",
+        aesthetic: "تجميل وزراعة",
+      },
+      intentsPhysio: {
+        all: "جميع الحصص",
+        urgent: "تخفيف الألم الحاد",
+        prevention: "تأهيل ومتابعة",
+        aesthetic: "رياضة وحركية",
+      },
+      coverageBadge: "إعداد ملفات CNOPS و AMO مشمول",
+      selectCta: "اختيار هذا العلاج",
+    },
+    reassuranceSection: {
+      title: "راحتكم واطمئنانكم في كل مرحلة من العلاج",
+      subtitle:
+        "ثلاثة التزامات واضحة تضمن لكم تجربة علاجية هادئة وشفافة منذ اللحظة الأولى.",
+      items: [
+        {
+          title: "بروتوكول لطيف وبدون ألم",
+          description:
+            "تخدير تدريجي، عناية هادئة واحترام تام لإحساسكم طوال مدة الجلسة.",
+          badge: "راحة المريض",
+        },
+        {
+          title: "تسعيرة واضحة قبل بدء العلاج",
+          description:
+            "شرح مفصل لخطة العلاج والتكلفة بكل شفافية قبل الشروع في أي إجراء.",
+          badge: "وضوح تام",
+        },
+        {
+          title: "ملفات CNOPS و AMO والتعاضديات",
+          description:
+            "إعداد أوراق العلاج والفواتير المطابقة لتسهيل مسطرة التعويض لدى تأمينكم.",
+          badge: "تسهيل التعويض",
+        },
+      ],
+    },
+    conciergeDock: {
+      status: "الاستقبال متاح الآن",
+      prompt: "هل لديكم استفسار حول علاج أو موعد؟",
+      cta: "راسلونا على واتساب",
+      closeLabel: "إخفاء شريط الاستقبال",
     },
     standardsSection: {
       eyebrow: "معايير الثقة والجودة الطبية",
