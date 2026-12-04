@@ -7,12 +7,11 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-figtree), var(--font-arabic), system-ui, -apple-system, sans-serif;
-  --font-serif: var(--font-serif), var(--font-amiri), Georgia, serif;
-  --font-arabic: var(--font-arabic), var(--font-figtree), system-ui, sans-serif;
-  --font-arabic-serif: var(--font-amiri), var(--font-arabic), Georgia, serif;
+  --font-sans: var(--font-jakarta), var(--font-plex-arabic), system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-plex-arabic), system-ui, sans-serif;
+  --font-arabic: var(--font-plex-arabic), var(--font-jakarta), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-heading: var(--font-serif), var(--font-amiri), Georgia, serif;
+  --font-heading: var(--font-bricolage), var(--font-plex-arabic), system-ui, sans-serif;
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -37,24 +36,24 @@
 }
 
 :root {
-  --background: #f6f4f2;
-  --foreground: #141e30;
+  --background: #f7f8fa;
+  --foreground: #0b131e;
   --card: #ffffff;
-  --card-foreground: #141e30;
+  --card-foreground: #0b131e;
   --popover: #ffffff;
-  --popover-foreground: #141e30;
+  --popover-foreground: #0b131e;
   --primary: #0f766e;
   --primary-foreground: #ffffff;
-  --secondary: #efece6;
-  --secondary-foreground: #141e30;
-  --muted: #efece6;
-  --muted-foreground: #57606f;
+  --secondary: #eef1f4;
+  --secondary-foreground: #0b131e;
+  --muted: #eef1f4;
+  --muted-foreground: #4b5565;
   --accent: #f0fdfa;
   --accent-foreground: #0f766e;
   --destructive: #dc2626;
-  --border: #e2ddd5;
-  --input: #d5cfc5;
-  --ring: #0f766e;
+  --border: #e1e6ec;
+  --input: #cfd7e0;
+  --ring: #0d9488;
   --radius: 0.75rem;
   --ease-out-clinical: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out-clinical: cubic-bezier(0.77, 0, 0.175, 1);
@@ -79,7 +78,7 @@
 
   [dir="rtl"] body,
   [dir="rtl"] {
-    font-family: var(--font-arabic), var(--font-figtree), system-ui, sans-serif;
+    font-family: var(--font-plex-arabic), var(--font-jakarta), system-ui, sans-serif;
   }
 
   input,
@@ -102,31 +101,13 @@
   }
 }
 
-.clinic-card-hover {
-  transition:
-    transform 220ms var(--ease-out-clinical),
-    box-shadow 220ms var(--ease-out-clinical),
-    border-color 220ms var(--ease-out-clinical);
+html.lenis,
+html.lenis body {
+  height: auto;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .clinic-card-hover:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 28px -12px rgba(15, 23, 42, 0.12);
-    border-color: color-mix(in srgb, var(--clinic-accent, #0d9488) 35%, #e2e8f0);
-  }
-}
-
-.clinic-pressable {
-  transition:
-    transform 140ms var(--ease-out-clinical),
-    background-color 180ms ease,
-    border-color 180ms ease,
-    opacity 180ms ease;
-}
-
-.clinic-pressable:active {
-  transform: scale(0.97);
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
 }
 
 @keyframes bookingPulse {
@@ -149,8 +130,6 @@
   html {
     scroll-behavior: auto;
   }
-  .clinic-card-hover,
-  .clinic-pressable,
   .booking-highlight {
     transition: none;
     animation: none;

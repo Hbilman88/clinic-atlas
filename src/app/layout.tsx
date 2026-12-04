@@ -1,37 +1,28 @@
 import type { Metadata, Viewport } from "next";
 import {
-  Amiri,
-  Figtree,
+  Bricolage_Grotesque,
   Geist_Mono,
   IBM_Plex_Sans_Arabic,
-  Instrument_Serif,
+  Plus_Jakarta_Sans,
 } from "next/font/google";
 import "./globals.css";
 
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-serif",
+const bricolageGrotesque = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
-  weight: ["400"],
-  style: ["normal", "italic"],
+  weight: ["500", "600", "700"],
   display: "swap",
 });
 
-const figtree = Figtree({
-  variable: "--font-figtree",
+const plusJakartaSans = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
-const amiri = Amiri({
-  variable: "--font-amiri",
-  subsets: ["arabic", "latin"],
-  weight: ["400", "700"],
-  display: "swap",
-});
-
 const ibmPlexArabic = IBM_Plex_Sans_Arabic({
-  variable: "--font-arabic",
+  variable: "--font-plex-arabic",
   subsets: ["arabic", "latin"],
   weight: ["400", "500", "600", "700"],
   display: "swap",
@@ -47,7 +38,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#F6F4F2",
+  themeColor: "#F7F8FA",
 };
 
 export const metadata: Metadata = {
@@ -65,9 +56,9 @@ export default function RootLayout({
     <html
       lang="fr"
       dir="ltr"
-      className={`${instrumentSerif.variable} ${figtree.variable} ${amiri.variable} ${ibmPlexArabic.variable} ${geistMono.variable} h-full`}
+      className={`${bricolageGrotesque.variable} ${plusJakartaSans.variable} ${ibmPlexArabic.variable} ${geistMono.variable} h-full`}
     >
-      <body className="min-h-full flex flex-col bg-[#F6F4F2] text-[#141E30]">
+      <body className="min-h-full flex flex-col bg-[#F7F8FA] text-[#0B131E] antialiased">
         {children}
       </body>
     </html>
