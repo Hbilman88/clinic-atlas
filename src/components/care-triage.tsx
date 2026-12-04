@@ -197,7 +197,7 @@ export function CareTriage({
                     : undefined
                 }
               >
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#EEF1F4]">
+                <div className="relative h-60 sm:h-64 w-full overflow-hidden bg-[#EEF1F4]">
                   <Image
                     src={imageSrc}
                     alt={itemTitle}

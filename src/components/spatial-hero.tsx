@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -22,6 +22,14 @@ export function SpatialHero({ clinic, locale, t }: SpatialHeroProps) {
 
   const [isPaused, setIsPaused] = useState(false);
   const [dockDismissed, setDockDismissed] = useState(false);
+  const [dockVisible, setDockVisible] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setDockVisible(window.scrollY > 360);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const isAr = locale === "ar";
   const specialty = isAr ? clinic.specialtyAr : clinic.specialtyFr;
@@ -105,7 +113,7 @@ export function SpatialHero({ clinic, locale, t }: SpatialHeroProps) {
               ·
             </span>
             <span className="text-[#4B5565]">
-              {neighborhood}, {city}
+              {neighborhood === city ? city : `${neighborhood}, ${city}`}
             </span>
           </span>
 
@@ -250,11 +258,11 @@ export function SpatialHero({ clinic, locale, t }: SpatialHeroProps) {
         </div>
       </div>
 
-      {/* Floating bottom-right Live Concierge Dock */}
-      {!dockDismissed && (
+      {/* Floating bottom-right Live Concierge Dock (appears cleanly once scrolled past hero) */}
+      {!dockDismissed && dockVisible && (
         <aside
           aria-label={t.conciergeDock.status}
-          className="hidden md:flex fixed bottom-6 end-6 z-30 items-center gap-3 rounded-2xl bg-white/95 border border-[#E1E6EC] shadow-[0_16px_44px_rgba(11,19,30,0.12)] backdrop-blur-md ps-4 pe-2.5 py-2.5 max-w-sm"
+          className="hidden md:flex fixed bottom-6 end-6 z-30 items-center gap-3 rounded-2xl bg-white/95 border border-[#E1E6EC] shadow-[0_16px_44px_rgba(11,19,30,0.12)] backdrop-blur-md ps-4 pe-2.5 py-2.5 max-w-md"
         >
           <span
             aria-hidden="true"
@@ -263,10 +271,10 @@ export function SpatialHero({ clinic, locale, t }: SpatialHeroProps) {
           />
 
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-medium text-[#4B5565] truncate">
+            <p className="text-xs font-medium text-[#4B5565]">
               {t.conciergeDock.status}
             </p>
-            <p className="text-[13px] font-semibold text-[#0B131E] truncate">
+            <p className="text-[13px] font-semibold text-[#0B131E]">
               {t.conciergeDock.prompt}
             </p>
           </div>
