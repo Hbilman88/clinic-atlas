@@ -1,11 +1,32 @@
 import type { Metadata, Viewport } from "next";
-import { Figtree, Geist_Mono, IBM_Plex_Sans_Arabic } from "next/font/google";
+import {
+  Amiri,
+  Figtree,
+  Geist_Mono,
+  IBM_Plex_Sans_Arabic,
+  Instrument_Serif,
+} from "next/font/google";
 import "./globals.css";
+
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-serif",
+  subsets: ["latin"],
+  weight: ["400"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
 
 const figtree = Figtree({
   variable: "--font-figtree",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const amiri = Amiri({
+  variable: "--font-amiri",
+  subsets: ["arabic", "latin"],
+  weight: ["400", "700"],
   display: "swap",
 });
 
@@ -26,7 +47,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#FAFAFA",
+  themeColor: "#F6F4F2",
 };
 
 export const metadata: Metadata = {
@@ -35,14 +56,18 @@ export const metadata: Metadata = {
     "Prise de rendez-vous en ligne et information patient bilingue français / arabe.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
     <html
       lang="fr"
       dir="ltr"
-      className={`${figtree.variable} ${ibmPlexArabic.variable} ${geistMono.variable} h-full`}
+      className={`${instrumentSerif.variable} ${figtree.variable} ${amiri.variable} ${ibmPlexArabic.variable} ${geistMono.variable} h-full`}
     >
-      <body className="min-h-full flex flex-col bg-[#FAFAFA] text-[#0F172A]">
+      <body className="min-h-full flex flex-col bg-[#F6F4F2] text-[#141E30]">
         {children}
       </body>
     </html>

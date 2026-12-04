@@ -1,4 +1,5 @@
 export type ClinicCategory = "dental" | "physio";
+export const CLINIC_SLUGS = ["victoria", "lamalem", "florida", "physio-bouskoura"] as const;
 
 export type TreatmentIconName =
   | "implant"
@@ -53,6 +54,7 @@ export interface ClinicProfile {
   accentColor: string;
   accentSoft: string;
   heroImage: string;
+  heroVideo: string;
   heroImageAltFr: string;
   heroImageAltAr: string;
   mapEmbedQuery: string;
@@ -239,8 +241,8 @@ export const CLINIC_PROFILES: Record<string, ClinicProfile> = {
     saturdayHoursAr: "السبت : 09:00 – 14:00",
     accentColor: "#0D9488",
     accentSoft: "#F0FDFA",
-    heroImage:
-      "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80",
+    heroImage: "/media/dental-hero.jpg",
+    heroVideo: "/media/dental-reel.mp4",
     heroImageAltFr:
       "Salle de soins moderne et lumineuse au Centre Dentaire Victoria à Bouskoura",
     heroImageAltAr: "قاعة علاج حديثة ومجهزة في مركز فيكتوريا لطب الأسنان ببوسكورة",
@@ -276,8 +278,8 @@ export const CLINIC_PROFILES: Record<string, ClinicProfile> = {
     saturdayHoursAr: "السبت : 09:00 – 14:00",
     accentColor: "#0F766E",
     accentSoft: "#F0FDFA",
-    heroImage:
-      "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1200&q=80",
+    heroImage: "/media/pillar-lounge.jpg",
+    heroVideo: "/media/dental-reel.mp4",
     heroImageAltFr:
       "Équipement dentaire de précision au Centre Dentaire Bouskoura Dr. Kaoutar Lamalem",
     heroImageAltAr: "تجهيزات طبية حديثة في مركز بوسكورة لطب الأسنان د. كوثر لمعلم",
@@ -313,8 +315,8 @@ export const CLINIC_PROFILES: Record<string, ClinicProfile> = {
     saturdayHoursAr: "السبت : 09:00 – 14:00",
     accentColor: "#0D9488",
     accentSoft: "#F0FDFA",
-    heroImage:
-      "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1200&q=80",
+    heroImage: "/media/dental-hero.jpg",
+    heroVideo: "/media/dental-reel.mp4",
     heroImageAltFr:
       "Fauteuil et instrumentation stérile au Cabinet Dentaire Florida à Sidi Maarouf",
     heroImageAltAr: "عيادة فلوريدا لطب الأسنان في سيدي معروف الدار البيضاء",
@@ -350,8 +352,8 @@ export const CLINIC_PROFILES: Record<string, ClinicProfile> = {
     saturdayHoursAr: "السبت : 09:00 – 14:00",
     accentColor: "#059669",
     accentSoft: "#ECFDF5",
-    heroImage:
-      "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80",
+    heroImage: "/media/physio-hero.jpg",
+    heroVideo: "/media/physio-reel.mp4",
     heroImageAltFr:
       "Espace de kinésithérapie et rééducation au Centre Noussaiba à Bouskoura",
     heroImageAltAr: "مركز نسيبة للترويض الطبي وإعادة التأهيل ببوسكورة",

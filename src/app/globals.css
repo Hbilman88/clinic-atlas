@@ -8,9 +8,11 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-figtree), var(--font-arabic), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-serif), var(--font-amiri), Georgia, serif;
   --font-arabic: var(--font-arabic), var(--font-figtree), system-ui, sans-serif;
+  --font-arabic-serif: var(--font-amiri), var(--font-arabic), Georgia, serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-heading: var(--font-figtree), var(--font-arabic), system-ui, sans-serif;
+  --font-heading: var(--font-serif), var(--font-amiri), Georgia, serif;
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -35,24 +37,24 @@
 }
 
 :root {
-  --background: #fafafa;
-  --foreground: #0f172a;
+  --background: #f6f4f2;
+  --foreground: #141e30;
   --card: #ffffff;
-  --card-foreground: #0f172a;
+  --card-foreground: #141e30;
   --popover: #ffffff;
-  --popover-foreground: #0f172a;
+  --popover-foreground: #141e30;
   --primary: #0f766e;
   --primary-foreground: #ffffff;
-  --secondary: #f1f5f9;
-  --secondary-foreground: #0f172a;
-  --muted: #f1f5f9;
-  --muted-foreground: #475569;
+  --secondary: #efece6;
+  --secondary-foreground: #141e30;
+  --muted: #efece6;
+  --muted-foreground: #57606f;
   --accent: #f0fdfa;
   --accent-foreground: #0f766e;
   --destructive: #dc2626;
-  --border: #e2e8f0;
-  --input: #cbd5e1;
-  --ring: #0d9488;
+  --border: #e2ddd5;
+  --input: #d5cfc5;
+  --ring: #0f766e;
   --radius: 0.75rem;
   --ease-out-clinical: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out-clinical: cubic-bezier(0.77, 0, 0.175, 1);
